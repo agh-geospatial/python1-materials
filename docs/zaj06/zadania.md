@@ -1,20 +1,8 @@
-## Przygotowanie
-
-1. Zmerguj ewentualny PR ze starterem (jeśli jeszcze nie).
-2. Zaktualizuj `main` i załóż gałąź roboczą:
-   ```bash
-   git checkout main
-   git pull
-   git checkout -b zaj06
-   ```
-
-Pracujesz nadal w **`python1course/zaj05`** oraz **`main_oop.py`**.
-
-Założenie: z zaj05 masz działające `Employee` / `Driver` (odkomentowany fragment w `main_oop.py` nie wywala programu).
+Pracujesz w **`python1course/zaj05`** oraz **`main_oop.py`**.
 
 ---
 
-## Przykład - to, co już jest w starterze
+## Przykład
 
 Przeczytaj i uruchom:
 
@@ -27,8 +15,8 @@ Zwróć uwagę na:
 
 - `@staticmethod validate_id` oraz `@classmethod get_instances_count` w `Ambulance`,
 - zakomentowane `__slots__` (musi zawierać `_status`, nie `status`),
-- atrybuty `_status`, `__instances_count`, `__queue` (patrz materiały o prywatności),
-- fakt, że `Incident` na start przyjmuje **`(id, description)`** - w zadaniach poniżej część API zmienisz świadomie.
+- atrybuty `_status`, `__instances_count`, `__queue`,
+- konstruktor `Incident(id, description)` - w zadaniach poniżej zmienisz tę sygnaturę.
 
 ---
 
@@ -36,14 +24,14 @@ Zwróć uwagę na:
 
 ### 1. Automatyczne ID (`@classmethod`)
 
-Zmodyfikuj **`Incident`** oraz **`Ambulance`**, żeby miały atrybut klasy `__max_id` (albo równoważny licznik) i metody:
+Zmodyfikuj **`Incident`** oraz **`Ambulance`**, żeby miały atrybut klasy `__max_id` i metody:
 
-- `get_next_id(cls)` - zwraca kolejny ID i zwiększa licznik,
-- `reset_id_counter(cls)` - ustawia licznik z powrotem na start.
+- `get_next_id(cls)` - zwraca kolejny dostępny ID i zwiększa `__max_id`,
+- `reset_id_counter(cls)` - ustawia licznik z powrotem na start (np. `0`, tak żeby kolejne `get_next_id` znów zaczynało od `1`).
 
-Konstruktory **nie przyjmują już `id` z zewnątrz** - nadają go same.
+Konstruktory **nie przyjmują już `id` z zewnątrz** - nadają go same przez `get_next_id`.
 
-**Skutek dla reszty kodu:** zaktualizuj `main_oop.py` oraz dema w `if __name__ == "__main__"`, np.:
+Zaktualizuj `main_oop.py` oraz przykłady w blokach `if __name__ == "__main__"`, np.:
 
 ```python
 # było: Incident(1, "Power outage in sector 4")
@@ -53,7 +41,7 @@ incident1 = Incident("Power outage in sector 4")
 ambulance1 = Ambulance("Type A", "available", (50.095340, 18.920282), ["Defibrillator", "Oxygen tank"])
 ```
 
-`get_instances_count` może zostać - to osobny licznik utworzonych karetek, nie myl go z `__max_id`.
+`get_instances_count` zostaje - to osobny licznik (`__instances_count`), nie myl go z `__max_id`.
 
 ### 2. `__slots__` na `Ambulance`
 
@@ -61,32 +49,69 @@ ambulance1 = Ambulance("Type A", "available", (50.095340, 18.920282), ["Defibril
 2. Upewnij się, że tworzenie karetek i zmiana `status` nadal działają.
 3. Sprawdź, że `ambulance.whatever = "x"` kończy się `AttributeError`.
 
+`__max_id` to atrybut klasy - nie wkładaj go do `__slots__`.
+
 ### 3. Rozbudowa `Incident` (sloty + property)
 
 Rozszerz `Incident` o:
 
 - `priority` - jeden z: `"low"`, `"medium"`, `"high"`, `"critical"`,
-- `reported_at` - domyślnie `datetime.now()` (zaimportuj `datetime`),
-- `status` - property z dozwolonymi: `"reported"`, `"assigned"`, `"in_progress"`, `"resolved"` (domyślnie `"reported"`); zły status → `ValueError` (wzoruj się na `Ambulance.status`),
+- `reported_at` - domyślnie `datetime.now()`,
+- `status` - property z dozwolonymi: `"reported"`, `"assigned"`, `"in_progress"`, `"resolved"` (domyślnie `"reported"`); zły status → `ValueError`,
 - opcjonalnie `reporter_name`, `reporter_phone`.
+
+Konstruktor (bez `id` w argumentach):
+
+```python
+def __init__(self, description, priority="medium", reporter_name=None, reporter_phone=None):
+    ...
+```
 
 Wymagania:
 
-- użyj `__slots__` (pamiętaj o polu na `_status`, jeśli status idzie przez property),
-- `@staticmethod validate_priority(priority)` - zwraca `bool` albo rzuca wyjątek (wybierz jedną konwencję i trzymaj się jej),
-- metoda `get_age_in_minutes()`,
-- metoda `update_status(new_status)` korzystająca z settera,
+- `__slots__`, np.:
+  ```python
+  __slots__ = [
+      "id",
+      "description",
+      "priority",
+      "reported_at",
+      "_status",
+      "reporter_name",
+      "reporter_phone",
+  ]
+  ```
+- `@staticmethod validate_priority(priority)` - przy niepoprawnej wartości rzuca `ValueError`,
+- `get_age_in_minutes()`,
+- `update_status(new_status)` korzystająca z settera `status`,
 - zaktualizuj `__str__` / `__repr__`,
-- zaktualizuj miejsca tworzenia `Incident(...)` w `main_oop.py` i demach.
+- zaktualizuj tworzenie `Incident(...)` w `main_oop.py` i w blokach `if __name__ == "__main__"`.
 
 ### 4. (Dla chętnych) `Station` + ABC
 
-W `python1course/zaj05/fleet/` dodaj `BaseStation` (`ABC`) z abstrakcyjnymi `is_ambulance_available()` oraz `get_station_info()`, oraz konkretną `Station` (lokalizacja, karetka, kierowca, pracownik). Szczegóły jak w starszych materiałach kursu - nie jest to wymagane do zaliczenia tematu zajęć.
+Teoria: [Klasy abstrakcyjne](abstrakcyjne.md).
 
----
+W `python1course/zaj05/fleet/` dodaj:
 
-### Uwagi zgodności ze starterem
+1. **`BaseStation`** (`ABC`) z abstrakcyjnymi metodami:
+   - `is_ambulance_available()`,
+   - `get_station_info()`.
+2. **`Station(BaseStation)`** z polami:
+   - identyfikator (automatyczny, jak w zadaniu 1),
+   - `location` - `(x, y)`,
+   - `ambulance`, `driver`, `employee`.
+3. `is_ambulance_at_station()` - `True`, gdy lokalizacja karetki == lokalizacja stacji.
+4. `@staticmethod calculate_distance(loc1, loc2)`.
+5. `is_ambulance_available()`: karetka na stacji i `status == "available"`.
 
-- Pakiet zostaje `zaj05` w ścieżce importów.
-- `IncidentQueue` na tych zajęciach **tylko używasz** (`+=`, `print`, `len`) - głębokie operatory i poprawka iteratora są na zaj07.
-- `Employee` / `Driver` nie muszą dostawać auto-ID, chyba że chcesz ujednolicić API we własnym zakresie.
+```python
+station = Station(
+    location=(10, 20),
+    ambulance=ambulance,
+    driver=driver,
+    employee=employee,
+)
+print(station.is_ambulance_at_station())
+print(station.is_ambulance_available())
+print(station.get_station_info())
+```

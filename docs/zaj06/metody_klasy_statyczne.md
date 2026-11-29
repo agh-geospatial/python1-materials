@@ -57,4 +57,4 @@ def get_instances_count(cls):
 - `validate_id` nie potrzebuje karetki ani klasy - tylko sprawdza argument.
 - `get_instances_count` czyta atrybut klasy `__instances_count` przez `cls`.
 
-Uruchom dema na dole pliku `ambulance.py` (`python -m python1course.zaj05.fleet.ambulance`) i zobacz oba wywołania w akcji.
+Uruchom przykład na dole pliku `ambulance.py` (`python -m python1course.zaj05.fleet.ambulance`) i zobacz oba wywołania w akcji.

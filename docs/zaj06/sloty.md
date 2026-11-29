@@ -31,4 +31,4 @@ W `Ambulance` sloty są **zakomentowane**:
 
 Uwaga: w slots musi być **`_status`**, nie `status`. Właściwość `status` to metody getter/setter; w instancji trzymany jest atrybut `_status` ustawiany przez setter.
 
-Po odkomentowaniu `__slots__` próba `ambulance1.whatever = "123"` powinna skończyć się `AttributeError` (jest to też w zakomentowanym demie na dole `ambulance.py`).
+Po odkomentowaniu `__slots__` próba `ambulance1.whatever = "123"` powinna skończyć się `AttributeError` (jest to też w zakomentowanym przykładzie na dole `ambulance.py`).
