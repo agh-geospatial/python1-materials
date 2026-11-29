@@ -78,7 +78,7 @@ Uzupełnij klasę `Driver` w pliku `driver.py`, która dziedziczy po klasie `Emp
    super().__init__(first_name, last_name, employee_id, salary)
    ```
 
-3. **Przeciążenie metody `display_info()`**: Nadpisz metodę `display_info()` z klasy bazowej tak, aby zwracała string (zamiast wyświetlać) w formacie:
+3. **Nadpisanie metody `display_info()`**: Nadpisz metodę z klasy bazowej tak, aby zwracała string (zamiast wyświetlać) w formacie:
    ```
    Driver ID: {employee_id}, Name: {first_name} {last_name}, Salary: {salary}, License Number: {license_number}, Qualifications: {qualifications_joined}
    ```
