@@ -1,6 +1,6 @@
 Programowanie obiektowe (*OOP*, ang. *object-oriented programming*) to paradygmat, w którym dane i zachowania dotyczące jednego bytu trzymamy razem, w **obiekcie**. Obiekt reprezentuje konkretną rzecz (samochód, użytkownika, pomiar), a **klasa** jest przepisem, według którego takie obiekty powstają.
 
-Dla kierunku analizy danych OOP nie jest jedynym dobrym narzędziem. Skrypt, który wczytuje CSV, liczy średnią i rysuje wykres, często lepiej zostawić proceduralnie. Klasy zaczynają się opłacać, gdy ten sam rodzaj danych pojawia się w wielu miejscach i ma własne reguły.
+W świecie szeroko rozumianego data science, OOP nie jest jedynym dobrym narzędziem. Skrypt, który wczytuje CSV, liczy średnią i rysuje wykres, często lepiej zostawić proceduralnie. Klasy zaczynają się opłacać, gdy ten sam rodzaj danych pojawia się w wielu miejscach i ma własne reguły.
 
 ## Zalety
 
