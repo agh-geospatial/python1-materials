@@ -70,3 +70,8 @@ nav:
       - 🧱 Dziedziczenie: zaj05/dziedziczenie.md
       - 🧱 `__str__` i `__repr__`: zaj05/przeciazanie.md
       - 🧱📝 Zadania (fundament): zaj05/zadania.md
+      - 🔧 Metody klasy i statyczne: zaj06/metody_klasy_statyczne.md
+      - 🔧 `__slots__`: zaj06/sloty.md
+      - 🔧 Atrybuty pseudo-prywatne: zaj06/pseudoprywatne.md
+      - 🔧 Klasy abstrakcyjne: zaj06/abstrakcyjne.md
+      - 🔧📝 Zadania (warsztat): zaj06/zadania.md
