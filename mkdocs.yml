@@ -79,3 +79,8 @@ nav:
       - 🔁 Iteratory: zaj07/iteratory.md
       - 🔁 Generatory: zaj07/generatory.md
       - 🔁📝 Zadania (kolejka): zaj07/zadania.md
+  - Zaawansowane konstrukcje:
+      - 🧩 Introspekcja: zaj08/introspekcja.md
+      - 🧩 Rozszerzanie typów wbudowanych: zaj08/wbudowane.md
+      - 🧩 Menedżery kontekstu: zaj08/menedzery_kontekstu.md
+      - 🧩📝 Zadania: zaj08/zadania.md
