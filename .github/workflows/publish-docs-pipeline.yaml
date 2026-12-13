@@ -3,7 +3,7 @@ name: Publish docs
 on:
   push:
     branches:
-      - iiad-zaj08
+      - iiad-zaj09
 
 permissions:
   contents: write
