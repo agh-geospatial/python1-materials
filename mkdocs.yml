@@ -84,3 +84,6 @@ nav:
       - 🧩 Rozszerzanie typów wbudowanych: zaj08/wbudowane.md
       - 🧩 Menedżery kontekstu: zaj08/menedzery_kontekstu.md
       - 🧩📝 Zadania: zaj08/zadania.md
+  - Inżynieria oprogramowania:
+      - 🛠️ Testy (pytest): zaj09/testy.md
+      - 🛠️📝 Zadania: zaj09/zadania.md
